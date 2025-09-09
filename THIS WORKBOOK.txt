@@ -1,0 +1,5 @@
+Private Sub Workbook_Open()
+Worksheets("HOME").Activate
+Application.Visible = False
+UserForm4.Show
+End Sub

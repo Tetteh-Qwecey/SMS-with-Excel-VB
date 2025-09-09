@@ -1,0 +1,81 @@
+Dim FPATH As String
+Private Sub cmdAdd_Click()
+
+If Len(TextBox2) = 0 Then
+MsgBox "Please Enter Name"
+TextBox2.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox4) = 0 Then
+MsgBox "Please Enter Date of Birth"
+TextBox4.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox14) = 0 Then
+MsgBox "Please Enter Phone number"
+TextBox14.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox20) = 0 Then
+MsgBox "Please Enter Name of Hometown"
+TextBox20.SetFocus
+Exit Sub
+End If
+
+
+
+Dim X As Long
+Dim Y As Worksheet
+
+Set Y = Sheet4
+
+X = Y.Range("A" & Rows.Count).End(xlUp).Row + 1
+With Y
+.Cells(X, 1).Value = TextBox1.Text
+.Cells(X, 2).Value = TextBox2.Text
+
+If OPT1.Value = True Then
+.Cells(X, 3).Value = "MALE"
+End If
+
+If OPT2.Value = True Then
+.Cells(X, 3).Value = "FEMALE"
+End If
+
+.Cells(X, 4).Value = TextBox4.Text
+.Cells(X, 5).Value = TextBox5.Text
+.Cells(X, 6).Value = TextBox6.Text
+.Cells(X, 7).Value = TextBox7.Text
+.Cells(X, 8).Value = TextBox8.Text
+
+.Cells(X, 9).Value = ComboBox1.Text
+.Cells(X, 10).Value = ComboBox2.Text
+.Cells(X, 11).Value = ComboBox3.Text
+.Cells(X, 12).Value = ComboBox4.Text
+
+.Cells(X, 13).Value = TextBox13.Text
+.Cells(X, 14).Value = TextBox14.Text
+.Cells(X, 15).Value = TextBox15.Text
+.Cells(X, 16).Value = TextBox16.Text
+.Cells(X, 17).Value = TextBox17.Text
+.Cells(X, 18).Value = TextBox18.Text
+.Cells(X, 19).Value = TextBox19.Text
+.Cells(X, 20).Value = TextBox20.Text
+.Cells(X, 21).Value = TextBox21.Text
+.Cells(X, 22).Value = TextBox22.Text
+.Cells(X, 23).Value = TextBox23.Text
+End With
+
+On Error Resume Next
+Dim I As String
+I = TextBox1.Text
+FileCopy FPATH, "C:\TEACHERS INFO\PHOTO\" & I & ".JPG"
+
+MsgBox "Save Successfully"
+
+Unload Me
+UserForm2.Show
+End Sub

@@ -1,0 +1,37 @@
+Private Sub cmdSearch_Click()
+cmdAdd.Enabled = False
+Dim X As Long
+Dim Y As Long
+
+X = Sheet3.Range("A" & Rows.Count).End(xlUp).Row
+
+For Y = 2 To X
+
+If Sheet3.Cells(Y, 1).Value = TextBox11.Text Then
+
+TextBox1 = Sheet3.Cells(Y, 1).Value
+TextBox2 = Sheet3.Cells(Y, 2).Value
+ComboBox1 = Sheet3.Cells(Y, 3).Value
+
+If Sheet3.Cells(Y, 4).Value = "MALE" Then
+OPT1.Value = True
+End If
+
+If Sheet3.Cells(Y, 4).Value = "FEMALE" Then
+OPT2.Value = True
+End If
+
+TextBox5 = Sheet3.Cells(Y, 5).Value
+TextBox6 = Sheet3.Cells(Y, 6).Value
+TextBox7 = Sheet3.Cells(Y, 7).Value
+TextBox8 = Sheet3.Cells(Y, 8).Value
+TextBox9 = Sheet3.Cells(Y, 9).Value
+TextBox10 = Sheet3.Cells(Y, 10).Value
+cmdUpdate.Visible = True
+Me.cmdDelete.Visible = False
+On Error Resume Next
+Image1.Picture = LoadPicture("C:\STD DATA\PHOTO\" & TextBox11.Text & Value & ".JPG")
+Image1.PictureSizeMode = 1
+End If
+Next Y
+End Sub

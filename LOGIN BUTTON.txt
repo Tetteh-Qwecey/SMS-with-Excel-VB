@@ -1,0 +1,22 @@
+Private Sub CommandButton1_Click()
+
+Dim userid As String
+Dim password As Variant
+
+userid = TextBox1.Text
+password = TextBox2.Text
+
+If userid = "admin" And password = 1000 Then
+MsgBox "Login Successful", vbInformation
+Application.Visible = True
+
+Unload Me
+
+Else
+MsgBox "You have entered incorrect login info!", vbCritical
+
+ThisWorkbook.Close
+
+End If
+
+End Sub

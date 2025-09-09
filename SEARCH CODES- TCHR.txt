@@ -1,0 +1,54 @@
+Private Sub cmdSearch_Click()
+cmdAdd.Enabled = False
+Dim X As Long
+Dim Y As Long
+
+X = Sheet4.Range("A" & Rows.Count).End(xlUp).Row
+
+For Y = 2 To X
+If Sheet4.Cells(Y, 1).Value = TextBox24.Text Then
+TextBox1 = Sheet4.Cells(Y, 1).Value
+TextBox2 = Sheet4.Cells(Y, 2).Value
+
+If Sheet4.Cells(Y, 3).Value = "MALE" Then
+OPT1.Value = True
+End If
+
+If Sheet4.Cells(Y, 3).Value = "FEMALE" Then
+OPT2.Value = True
+End If
+
+TextBox4 = Sheet4.Cells(Y, 4).Value
+TextBox5 = Sheet4.Cells(Y, 5).Value
+TextBox6 = Sheet4.Cells(Y, 6).Value
+TextBox7 = Sheet4.Cells(Y, 7).Value
+TextBox8 = Sheet4.Cells(Y, 8).Value
+
+ComboBox1 = Sheet4.Cells(Y, 9).Value
+ComboBox2 = Sheet4.Cells(Y, 10).Value
+ComboBox3 = Sheet4.Cells(Y, 11).Value
+ComboBox4 = Sheet4.Cells(Y, 12).Value
+
+TextBox13 = Sheet4.Cells(Y, 13).Value
+TextBox14 = Sheet4.Cells(Y, 14).Value
+TextBox15 = Sheet4.Cells(Y, 15).Value
+TextBox16 = Sheet4.Cells(Y, 16).Value
+TextBox17 = Sheet4.Cells(Y, 17).Value
+TextBox18 = Sheet4.Cells(Y, 18).Value
+TextBox19 = Sheet4.Cells(Y, 19).Value
+TextBox20 = Sheet4.Cells(Y, 20).Value
+TextBox21 = Sheet4.Cells(Y, 21).Value
+TextBox22 = Sheet4.Cells(Y, 22).Value
+TextBox23 = Sheet4.Cells(Y, 23).Value
+
+cmdUpdate.Visible = True
+
+On Error Resume Next
+Image1.Picture = LoadPicture("C:\TEACHERS INFO\PHOTO\" & TextBox24.Text & Value & ".JPG")
+Image1.PictureSizeMode = 1
+
+End If
+Next Y
+
+
+End Sub

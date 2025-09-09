@@ -1,0 +1,26 @@
+Private Sub cmdUpdate_Click()
+Dim X As Long
+Dim Y As Long
+
+X = Sheet7.Range("A" & Rows.Count).End(xlUp).Row
+
+For Y = 6 To X
+If Sheet7.Cells(Y, 1).Value = TextBox14.Text Then
+
+
+
+
+
+Sheet7.Cells(Y, 7).Value = TextBox7.Value
+Sheet7.Cells(Y, 8).Value = TextBox8.Value
+Sheet7.Cells(Y, 9).Value = TextBox9.Value
+Sheet7.Cells(Y, 10).Value = TextBox10.Value
+
+
+End If
+Next Y
+Me.cmdUpdate.Visible = False
+
+MsgBox "Data Updated Successfully"
+Call cmdReset_Click
+End Sub

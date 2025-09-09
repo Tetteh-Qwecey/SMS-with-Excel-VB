@@ -1,0 +1,3 @@
+Private Sub TextBox2_Change()
+TEXBOX2 = UCase(Me.TextBox2.Text)
+End Sub

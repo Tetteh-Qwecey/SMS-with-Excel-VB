@@ -1,0 +1,3 @@
+Private Sub TextBox9_Change()
+TextBox9 = Application.WorksheetFunction.Proper(Me.TextBox9.Text)
+End Sub

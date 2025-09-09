@@ -1,0 +1,10 @@
+Private Sub CommandButton6_Click()
+Dim X As Integer
+Application.FileDialog(msoFileDialogOpen).AllowMultiSelect = FASLE
+X = Application.FileDialog(msoFileDialogOpen).Show
+If X <> 0 Then
+FPATH = Application.FileDialog(msoFileDialogOpen).SelectedItems(1)
+Image1.Picture = LoadPicture(FPATH)
+Image1.PictureSizeMode = 1
+End If
+End Sub

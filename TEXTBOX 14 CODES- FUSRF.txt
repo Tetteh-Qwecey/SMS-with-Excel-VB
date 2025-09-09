@@ -1,0 +1,3 @@
+Private Sub ListBox1_Click()
+TextBox14 = ListBox1.Column(0)
+End Sub

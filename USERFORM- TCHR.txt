@@ -1,0 +1,6 @@
+Private Sub UserForm_Initialize()
+TextBox1 = Application.WorksheetFunction.Max(Sheet4.Range("A:A")) + 1
+On Error Resume Next
+MkDir "C:\TEACHERS INFO"
+MkDir "C:\TEACHERS INFO\PHOTO"
+End Sub

@@ -1,0 +1,4 @@
+Private Sub cmdReset_Click()
+Unload Me
+UserForm1.Show
+End Sub

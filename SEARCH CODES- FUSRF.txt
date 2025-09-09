@@ -1,0 +1,37 @@
+Private Sub cmdSearch_Click()
+
+Dim X As Long
+Dim Y As Long
+
+X = Sheet7.Range("A" & Rows.Count).End(xlUp).Row
+
+For Y = 6 To X
+If Sheet7.Cells(Y, 1).Value = TextBox14.Text Then
+TextBox1 = Sheet7.Cells(Y, 1).Value
+TextBox2 = Sheet7.Cells(Y, 2).Value
+TextBox3 = Sheet7.Cells(Y, 3).Value
+
+If Sheet7.Cells(Y, 4).Value = "MALE" Then
+OPT1.Value = True
+End If
+
+If Sheet7.Cells(Y, 4).Value = "FEMALE" Then
+OPT2.Value = True
+End If
+
+TextBox5 = Sheet7.Cells(Y, 5).Value
+TextBox6 = Sheet7.Cells(Y, 6).Value
+TextBox7 = Sheet7.Cells(Y, 7).Value
+TextBox8 = Sheet7.Cells(Y, 8).Value
+TextBox9 = Sheet7.Cells(Y, 9).Value
+TextBox10 = Sheet7.Cells(Y, 10).Value
+TextBox11 = Sheet7.Cells(Y, 11).Value
+TextBox12 = Sheet7.Cells(Y, 12).Value
+TextBox13 = Sheet7.Cells(Y, 13).Value
+
+
+cmdUpdate.Visible = True
+
+End If
+Next Y
+End Sub

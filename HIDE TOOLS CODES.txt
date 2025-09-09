@@ -1,0 +1,8 @@
+Sub Hide()
+Application.ScreenUpdating = False
+Application.ExecuteExcel4Macro "SHOW.TOOLBAR(""Ribbon"",False)"
+Application.DisplayFormulaBar = False
+Application.DisplayStatusBar = Not Application.DisplayStatusBar
+ActiveWindow.DisplayWorkbookTabs = False
+Application.ScreenUpdating = True
+End Sub

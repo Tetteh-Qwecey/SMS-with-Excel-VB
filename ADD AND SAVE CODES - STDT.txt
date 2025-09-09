@@ -1,0 +1,86 @@
+Dim FPATH As String
+
+Private Sub cmdAdd_Click()
+If Len(TextBox2) = 0 Then
+MsgBox "PLEASE ENTER NAME"
+TextBox2.SetFocus
+Exit Sub
+End If
+
+If Len(ComboBox1) = 0 Then
+MsgBox "PLEASE CHOOSE CLASS"
+ComboBox1.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox5) = 0 Then
+MsgBox "PLEASE ENTER DATE OF BIRTH"
+TextBox5.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox6) = 0 Then
+MsgBox "PLEASE ENTER DATE OF ADMISSION"
+TextBox6.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox7) = 0 Then
+MsgBox "PLEASE ENTER ADMISSION FEE"
+TextBox7.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox8) = 0 Then
+MsgBox "PLEASE ENTER GUARDIAN NAME"
+TextBox8.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox9) = 0 Then
+MsgBox "PLEASE ENTER ADDRESS"
+TextBox9.SetFocus
+Exit Sub
+End If
+
+If Len(TextBox10) = 0 Then
+MsgBox "PLEASE ENTER CONTACT NUMBER"
+TextBox10.SetFocus
+Exit Sub
+End If
+
+
+
+Dim X As Long
+Dim Y As Worksheet
+Set Y = Sheet3
+X = Y.Range("A" & Rows.Count).End(xlUp).Row + 1
+With Y
+.Cells(X, 1).Value = TextBox1.Text
+.Cells(X, 2).Value = TextBox2.Text
+.Cells(X, 3).Value = ComboBox1.Text
+If OPT1.Value = True Then
+.Cells(X, 4).Value = "MALE"
+End If
+If OPT2.Value = True Then
+.Cells(X, 4).Value = "FEMALE"
+End If
+.Cells(X, 5).Value = TextBox5.Text
+.Cells(X, 6).Value = TextBox6.Text
+.Cells(X, 7).Value = TextBox7.Text
+.Cells(X, 8).Value = TextBox8.Text
+.Cells(X, 9).Value = TextBox9.Text
+.Cells(X, 10).Value = TextBox10.Text
+End With
+
+On Error Resume Next
+Dim I As String
+I = TextBox1.Text
+
+FileCopy FPATH, "C:\STD DATA\PHOTO\" & I & ".JPG"
+
+MsgBox "SAVED SUCCESSFULLY"
+
+Unload Me
+UserForm1.Show
+End Sub

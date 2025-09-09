@@ -1,0 +1,55 @@
+Private Sub cmdUpdate_Click()
+Dim X As Long
+Dim Y As Long
+
+X = Sheet4.Range("A" & Rows.Count).End(xlUp).Row
+
+For Y = 2 To X
+If Sheet4.Cells(Y, 1).Value = TextBox24.Text Then
+Sheet4.Cells(Y, 1).Value = TextBox1.Value
+Sheet4.Cells(Y, 2).Value = TextBox2.Value
+
+
+If OPT1.Value = True Then
+Sheet4.Cells(Y, 3).Value = "MALE"
+End If
+
+If OPT2.Value = True Then
+Sheet4.Cells(Y, 3).Value = "FEMALE"
+End If
+
+
+Sheet4.Cells(Y, 4).Value = TextBox4.Value
+Sheet4.Cells(Y, 5).Value = TextBox5.Value
+Sheet4.Cells(Y, 6).Value = TextBox6.Value
+Sheet4.Cells(Y, 7).Value = TextBox7.Value
+Sheet4.Cells(Y, 8).Value = TextBox8.Value
+
+Sheet4.Cells(Y, 9).Value = ComboBox1.Value
+Sheet4.Cells(Y, 10).Value = ComboBox2.Value
+Sheet4.Cells(Y, 11).Value = ComboBox3.Value
+Sheet4.Cells(Y, 12).Value = ComboBox4.Value
+
+Sheet4.Cells(Y, 13).Value = TextBox13.Value
+Sheet4.Cells(Y, 14).Value = TextBox14.Value
+Sheet4.Cells(Y, 15).Value = TextBox15.Value
+Sheet4.Cells(Y, 16).Value = TextBox16.Value
+Sheet4.Cells(Y, 17).Value = TextBox17.Value
+Sheet4.Cells(Y, 18).Value = TextBox18.Value
+Sheet4.Cells(Y, 19).Value = TextBox19.Value
+Sheet4.Cells(Y, 20).Value = TextBox20.Value
+Sheet4.Cells(Y, 21).Value = TextBox21.Value
+Sheet4.Cells(Y, 22).Value = TextBox22.Value
+Sheet4.Cells(Y, 23).Value = TextBox23.Value
+
+End If
+Next Y
+Me.cmdUpdate.Visible = False
+On Error Resume Next
+Dim I As String
+I = TextBox1.Text
+FileCopy FPATH, "C:\TEACHERS INFO\PHOTO\" & I & ".JPG"
+
+MsgBox "Data Updated Successfully"
+Call cmdReset_Click
+End Sub

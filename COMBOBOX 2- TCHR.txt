@@ -1,0 +1,3 @@
+Private Sub ComboBox2_Change()
+ComboBox2 = UCase(Me.ComboBox2.Text)
+End Sub
